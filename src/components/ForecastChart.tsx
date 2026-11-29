@@ -36,27 +36,33 @@ export function ForecastChart({ hourly }: ForecastChartProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1">
+          <div
+            role="group"
+            aria-label="Forecast metric selector"
+            className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1"
+          >
             <button
               type="button"
+              aria-pressed={metric === "aqi"}
               onClick={() => setMetric("aqi")}
               className={cn(
                 "rounded-md px-3 py-1 text-xs font-medium transition-colors",
                 metric === "aqi"
                   ? "bg-sky-500 text-slate-950"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-300 hover:text-white"
               )}
             >
               US AQI
             </button>
             <button
               type="button"
+              aria-pressed={metric === "pm25"}
               onClick={() => setMetric("pm25")}
               className={cn(
                 "rounded-md px-3 py-1 text-xs font-medium transition-colors",
                 metric === "pm25"
                   ? "bg-sky-500 text-slate-950"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-300 hover:text-white"
               )}
             >
               PM2.5 (µg/m³)

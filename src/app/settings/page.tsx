@@ -140,6 +140,7 @@ export default function SettingsPage() {
                   <button
                     key={option.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => toggleSensitivity(option.id)}
                     className={cn(
                       "flex flex-col items-start rounded-xl border p-4 text-left transition-all",
@@ -197,6 +198,11 @@ export default function SettingsPage() {
             <div className="mt-5">
               <input
                 type="range"
+                aria-label="Custom AQI alert threshold"
+                aria-valuemin={25}
+                aria-valuemax={300}
+                aria-valuenow={aqiThreshold}
+                aria-valuetext={`AQI ${aqiThreshold}, ${thresholdMeta.category}`}
                 min={25}
                 max={300}
                 step={5}
@@ -204,7 +210,7 @@ export default function SettingsPage() {
                 onChange={(e) => setAqiThreshold(Number(e.target.value))}
                 className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-sky-400"
               />
-              <div className="mt-2 flex justify-between text-[11px] text-slate-500">
+              <div className="mt-2 flex justify-between text-[11px] text-slate-400">
                 <span>25 (Strict)</span>
                 <span>100 (Moderate)</span>
                 <span>150 (Sensitive)</span>
@@ -227,6 +233,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 role="switch"
+                aria-label="Enable Dashboard Alert Banner"
                 aria-checked={notificationsEnabled}
                 onClick={() => setNotificationsEnabled((v) => !v)}
                 className={cn(

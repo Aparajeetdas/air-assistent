@@ -113,17 +113,24 @@ export function AiAssistant({ context }: { context: AssistantContext }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
+        aria-label="Open AeroPulse AI Health Assistant"
+        aria-expanded={open}
         className={cn(
           "fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 shadow-xl shadow-sky-500/25 transition-all hover:bg-sky-400 active:scale-95",
           open && "hidden"
         )}
       >
-        <MessageSquare className="h-4 w-4" />
+        <MessageSquare className="h-4 w-4" aria-hidden="true" />
         <span>Ask AeroPulse AI</span>
       </button>
 
       {open && (
-        <div className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-slate-800 bg-slate-950/95 shadow-2xl backdrop-blur-xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="AeroPulse Health Assistant"
+          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-slate-800 bg-slate-950/95 shadow-2xl backdrop-blur-xl"
+        >
           <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
@@ -218,9 +225,10 @@ export function AiAssistant({ context }: { context: AssistantContext }) {
               <input
                 type="text"
                 value={input}
+                aria-label="Ask AeroPulse AI a question"
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about running, masks, windows..."
-                className="flex-1 bg-transparent py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="flex-1 bg-transparent py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="submit"

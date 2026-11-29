@@ -17,9 +17,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen bg-[#070b14] font-sans text-slate-100 antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-500 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-slate-950"
+        >
+          Skip to main content
+        </a>
         <AeroPulseProvider>
           <Navbar />
-          <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+          <main id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
             {children}
           </main>
         </AeroPulseProvider>

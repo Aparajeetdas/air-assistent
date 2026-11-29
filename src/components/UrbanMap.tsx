@@ -37,7 +37,10 @@ export default function UrbanMap({
   onToggleCompare,
 }: UrbanMapProps) {
   return (
-    <div className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 sm:h-[540px]">
+    <section
+      aria-label="Interactive urban air quality map"
+      className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 sm:h-[540px]"
+    >
       <MapContainer
         center={center}
         zoom={12}
@@ -124,6 +127,11 @@ export default function UrbanMap({
                     <button
                       type="button"
                       onClick={() => onToggleCompare(station)}
+                      aria-label={
+                        isCompared
+                          ? `Remove ${station.district} from comparison`
+                          : `Add ${station.district} to comparison`
+                      }
                       className={cn(
                         "flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                         isCompared
@@ -152,7 +160,10 @@ export default function UrbanMap({
       </MapContainer>
 
       {/* Map legend */}
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300 backdrop-blur">
+      <div
+        aria-label="AQI color scale legend"
+        className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-[11px] text-slate-300 backdrop-blur"
+      >
         <span className="flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> 0–50 Good
         </span>
@@ -166,6 +177,6 @@ export default function UrbanMap({
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> 151+ Unhealthy
         </span>
       </div>
-    </div>
+    </section>
   );
 }

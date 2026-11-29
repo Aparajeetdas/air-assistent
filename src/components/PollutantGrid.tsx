@@ -87,7 +87,14 @@ export function PollutantGrid({ values }: PollutantGridProps) {
                   {def.safeLimit} {def.unit}
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div
+                className="h-2 w-full overflow-hidden rounded-full bg-slate-800"
+                role="progressbar"
+                aria-label={`${def.formula} concentration relative to WHO 24-hour guideline`}
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
                 <div
                   className={cn("h-full rounded-full transition-all duration-500", statusColor)}
                   style={{ width: `${Math.max(4, pct)}%` }}

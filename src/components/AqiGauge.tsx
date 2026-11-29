@@ -89,7 +89,14 @@ export function AqiGauge({
 
       <div className="mt-4 flex flex-col items-center justify-center">
         <div className="relative flex items-center justify-center">
-          <svg width="220" height="128" viewBox="0 0 220 128" className="overflow-visible">
+          <svg
+            width="220"
+            height="128"
+            viewBox="0 0 220 128"
+            className="overflow-visible"
+            role="img"
+            aria-label={`Air Quality Index gauge showing ${aqi}, ${meta.category}`}
+          >
             <path
               d="M 26 112 A 84 84 0 0 1 194 112"
               fill="none"
@@ -156,7 +163,7 @@ export function AqiGauge({
         </div>
       </div>
 
-      <p className="mt-3 text-right text-[11px] text-slate-500">
+      <p className="mt-3 text-right text-[11px] text-slate-400">
         Updated {new Date(updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
       </p>
     </div>
