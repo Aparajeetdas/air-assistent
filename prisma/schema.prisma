@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  name            String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  savedLocations  SavedLocation[]
+  alertPreference AlertPreference?
+}
+
+model SavedLocation {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  city      String
+  country   String?
+  latitude  Float
+  longitude Float
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@unique([userId, latitude, longitude])
+}
+
+model AlertPreference {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  aqiThreshold         Int      @default(120)
+  sensitivities        String[] @default([])
+  notificationsEnabled Boolean  @default(true)
+  updatedAt            DateTime @updatedAt
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
